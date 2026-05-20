@@ -1,0 +1,48 @@
+import type { WordItem } from '@/types';
+
+/**
+ * Level 4: Words with coeng (subscript consonant) clusters.
+ * These are the trickiest to type — they require pressing ្ (J key) + consonant.
+ */
+export const level4Words: WordItem[] = [
+  { khmer: 'ប្រទេស', romanization: 'protes', level: 4, hint: 'country (ប + ្រ)' },
+  { khmer: 'ស្រែ', romanization: 'srae', level: 4, hint: 'rice field (ស + ្រ)' },
+  { khmer: 'ត្រី', romanization: 'trey', level: 4, hint: 'fish (ត + ្រ)' },
+  { khmer: 'ក្រោម', romanization: 'kraom', level: 4, hint: 'under / below' },
+  { khmer: 'ក្រៅ', romanization: 'krav', level: 4, hint: 'outside' },
+  { khmer: 'ក្នុង', romanization: 'knong', level: 4, hint: 'inside / in' },
+  { khmer: 'ក្រោក', romanization: 'kraok', level: 4, hint: 'to stand up' },
+  { khmer: 'ស្ករ', romanization: 'skor', level: 4, hint: 'sugar' },
+  { khmer: 'ស្រឡាញ់', romanization: 'sro-lanh', level: 4, hint: 'to love' },
+  { khmer: 'ព្រះ', romanization: 'preah', level: 4, hint: 'holy / royal' },
+  { khmer: 'ព្រៃ', romanization: 'prey', level: 4, hint: 'forest' },
+  { khmer: 'ស្ថានី', romanization: 's-thanie', level: 4, hint: 'station' },
+  { khmer: 'ស្ពាន', romanization: 'spean', level: 4, hint: 'bridge' },
+  { khmer: 'ស្ទឹង', romanization: 'steng', level: 4, hint: 'river / stream' },
+  { khmer: 'ខ្ញុំ', romanization: 'knyom', level: 4, hint: 'I / me (ខ + ្ញ)' },
+  { khmer: 'ឆ្នាំ', romanization: 'chnam', level: 4, hint: 'year (ឆ + ្ន)' },
+  { khmer: 'ថ្ងៃ', romanization: 'thngay', level: 4, hint: 'day / sun (ថ + ្ង)' },
+  { khmer: 'ផ្ទះ', romanization: 'pteah', level: 4, hint: 'house (ផ + ្ទ)' },
+  { khmer: 'ផ្លូវ', romanization: 'plov', level: 4, hint: 'road (ផ + ្ល)' },
+  { khmer: 'ផ្កា', romanization: 'phka', level: 4, hint: 'flower (ផ + ្ក)' },
+  { khmer: 'ស្នាម', romanization: 'snam', level: 4, hint: 'trace / scar' },
+  { khmer: 'ម្ហូប', romanization: 'mhoup', level: 4, hint: 'food (ម + ្ហ)' },
+  { khmer: 'ស្នេហ៍', romanization: 'sneh', level: 4, hint: 'love / affection' },
+  { khmer: 'ព្រំដែន', romanization: 'prom daen', level: 4, hint: 'border / boundary' },
+  { khmer: 'ក្រុម', romanization: 'krom', level: 4, hint: 'group / team' },
+  { khmer: 'ត្រូវ', romanization: 'trov', level: 4, hint: 'must / correct' },
+  { khmer: 'ត្រឡប់', romanization: 'tro-lob', level: 4, hint: 'to return' },
+  { khmer: 'ស្ងប់', romanization: 'snob', level: 4, hint: 'calm / quiet' },
+  { khmer: 'ព្រោះ', romanization: 'proh', level: 4, hint: 'because' },
+  { khmer: 'ស្រែកហៅ', romanization: 'sraek hav', level: 4, hint: 'to shout / call' },
+  { khmer: 'គ្រប់គ្នា', romanization: 'kroup knea', level: 4, hint: 'everyone' },
+  { khmer: 'ចំណេះ', romanization: 'chom-neh', level: 4, hint: 'knowledge' },
+  { khmer: 'ស្ថាប័ន', romanization: 's-thapon', level: 4, hint: 'institution' },
+  { khmer: 'គ្រួសារ', romanization: 'krousar', level: 4, hint: 'family' },
+  { khmer: 'ព្រឹត្តិការណ៍', romanization: 'proet-te-kar', level: 4, hint: 'event' },
+  { khmer: 'ក្រសួង', romanization: 'kro-suong', level: 4, hint: 'ministry' },
+  { khmer: 'ស្ងៀម', romanization: 'sngiem', level: 4, hint: 'silent' },
+  { khmer: 'ត្រចៀក', romanization: 'tro-chiek', level: 4, hint: 'ear' },
+  { khmer: 'ច្បាប់', romanization: 'chbab', level: 4, hint: 'law / rule' },
+  { khmer: 'ភ្នំ', romanization: 'phnom', level: 4, hint: 'mountain' },
+];
