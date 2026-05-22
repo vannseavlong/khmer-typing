@@ -9,6 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@hugeicons/core-free-icons": "^4.1.4",
+    "@hugeicons/react": "^1.1.6",
     "canvas-confetti": "^1.9.3",
     "framer-motion": "^11.3.0",
     "howler": "^2.2.4",

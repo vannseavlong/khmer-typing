@@ -1,7 +1,7 @@
 'use client';
 import { useRef, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { splitKhmerUnits } from '@/lib/utils/khmerUtils';
+import { splitKhmerUnits, COENG } from '@/lib/utils/khmerUtils';
 
 interface Props {
   onChar: (char: string) => void;
@@ -19,6 +19,9 @@ interface Props {
 export function InputField({ onChar, onSkip, onBackspace, enabled, lastCorrect }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const prevValueRef = useRef('');
+  // Buffer a coeng marker (U+17D2) until the following consonant arrives so
+  // the two characters are dispatched together as a single "coeng cluster" unit.
+  const pendingCoengRef = useRef('');
 
   // Keep focus on the hidden input whenever the session is active, and
   // recover focus when it drifts away.
@@ -73,8 +76,17 @@ export function InputField({ onChar, onSkip, onBackspace, enabled, lastCorrect }
 
     // Split added text into Khmer units and dispatch each
     if (added) {
-      const units = splitKhmerUnits(added);
+      // Prepend any buffered coeng so it pairs with the incoming consonant
+      const toProcess = pendingCoengRef.current + added;
+      pendingCoengRef.current = '';
+
+      const units = splitKhmerUnits(toProcess);
       for (const unit of units) {
+        if (unit === COENG) {
+          // Standalone coeng (next consonant not yet received) — buffer it
+          pendingCoengRef.current = COENG;
+          continue;
+        }
         if (unit.trim() !== '' || unit === ' ') {
           onChar(unit);
         }
@@ -94,6 +106,7 @@ export function InputField({ onChar, onSkip, onBackspace, enabled, lastCorrect }
       }
       if (e.key === 'Backspace') {
         e.preventDefault();
+        pendingCoengRef.current = '';
         onBackspace();
       }
     },

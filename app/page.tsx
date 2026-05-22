@@ -1,6 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
+import { Target01Icon, ZapIcon, SlidersHorizontalIcon } from '@hugeicons/core-free-icons';
 import { LevelSelector } from '@/components/practice/LevelSelector';
 import { TimerControl } from '@/components/practice/TimerControl';
 import { OSToggle } from '@/components/practice/OSToggle';
@@ -15,10 +17,10 @@ const BG_CHARS = [
   '\u17BB', '\u17BC', '\u17C1', '\u17C2', '\u17C4',
 ];
 
-const MODES: { mode: PracticeMode; icon: string; title: string; desc: string }[] = [
-  { mode: 'guided', icon: '🎯', title: 'Guided', desc: 'Level by level, step by step' },
-  { mode: 'speedrun', icon: '⚡', title: 'Speed Run', desc: 'Race through all levels' },
-  { mode: 'custom', icon: '🔁', title: 'Custom', desc: 'Choose level + timer freely' },
+const MODES: { mode: PracticeMode; icon: IconSvgElement; title: string; desc: string }[] = [
+  { mode: 'guided', icon: Target01Icon, title: 'Guided', desc: 'Level by level, step by step' },
+  { mode: 'speedrun', icon: ZapIcon, title: 'Speed Run', desc: 'Race through all levels' },
+  { mode: 'custom', icon: SlidersHorizontalIcon, title: 'Custom', desc: 'Choose level + timer freely' },
 ];
 
 export default function LandingPage() {
@@ -56,7 +58,7 @@ export default function LandingPage() {
         className="relative text-center z-10"
       >
         <h1
-          className="text-6xl font-black bg-gradient-to-r from-indigo-400 via-violet-400 to-pink-400 text-transparent bg-clip-text mb-2"
+          className="text-6xl font-black bg-linear-to-r from-indigo-400 via-violet-400 to-pink-400 text-transparent bg-clip-text mb-2"
           style={{ fontFamily: "'Noto Sans Khmer', sans-serif" }}
         >
           {'\u1780\u17B6\u179A\u179C\u17B6\u1799\u17A2\u1780\u17D2\u179F\u179A\u1781\u17D2\u1798\u17C2\u179A'}
@@ -87,7 +89,7 @@ export default function LandingPage() {
                   : 'border-slate-700 bg-slate-800/60 text-slate-400 hover:border-slate-500',
               ].join(' ')}
             >
-              <span className="text-3xl">{m.icon}</span>
+              <HugeiconsIcon icon={m.icon} size={28} color="currentColor" strokeWidth={1.5} />
               <span className="font-bold text-sm">{m.title}</span>
               <span className="text-xs opacity-60">{m.desc}</span>
             </motion.button>
@@ -126,7 +128,7 @@ export default function LandingPage() {
       >
         <Link
           href="/practice"
-          className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl font-bold text-lg bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-lg shadow-indigo-900/40 transition-all hover:scale-105 active:scale-95"
+          className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl font-bold text-lg bg-linear-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-lg shadow-indigo-900/40 transition-all hover:scale-105 active:scale-95"
         >
           <span style={{ fontFamily: "'Noto Sans Khmer', sans-serif" }}>
             {'ចាប់ផ្ដើម'}
