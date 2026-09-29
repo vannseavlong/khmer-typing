@@ -16,18 +16,18 @@ export function ResultsCard({ result, personalBest, isNewBest }: Props) {
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
-      className="w-full max-w-2xl bg-slate-800/80 backdrop-blur border border-slate-700 rounded-2xl p-8 flex flex-col gap-6"
+      className="w-full max-w-2xl bg-slate-900/80 backdrop-blur border border-slate-800 rounded-2xl p-8 flex flex-col gap-6"
     >
       {/* Header */}
       <div className="text-center">
         {isNewBest ? (
           <motion.div
-            initial={{ scale: 0.5, opacity: 0 }}
+            initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: 'spring', bounce: 0.5 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
           >
             <p className="text-4xl mb-1">🏆</p>
-            <h2 className="text-2xl font-bold bg-gradient-to-r from-amber-400 to-yellow-300 text-transparent bg-clip-text">
+            <h2 className="text-2xl font-bold text-amber-400">
               New Personal Best!
             </h2>
           </motion.div>
@@ -42,9 +42,9 @@ export function ResultsCard({ result, personalBest, isNewBest }: Props) {
       {/* Main stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
-          { label: 'WPM', value: result.wpm, color: 'text-indigo-400', suffix: '' },
+          { label: 'WPM', value: result.wpm, color: 'text-slate-100', suffix: '' },
           { label: 'Accuracy', value: result.accuracy, color: 'text-emerald-400', suffix: '%' },
-          { label: 'Time', value: formatTime(result.elapsedSeconds), color: 'text-sky-400', suffix: '' },
+          { label: 'Time', value: formatTime(result.elapsedSeconds), color: 'text-slate-100', suffix: '' },
           { label: 'Errors', value: result.errorCount, color: result.errorCount === 0 ? 'text-emerald-400' : 'text-rose-400', suffix: '' },
         ].map((s) => (
           <div key={s.label} className="flex flex-col items-center bg-slate-900/50 rounded-xl p-4 border border-slate-700">
@@ -60,7 +60,7 @@ export function ResultsCard({ result, personalBest, isNewBest }: Props) {
       {personalBest && !isNewBest && (
         <div className="flex items-center justify-center gap-2 text-sm text-slate-500">
           <span>Personal best:</span>
-          <span className="text-indigo-400 font-mono font-bold">{personalBest.wpm} WPM</span>
+          <span className="text-slate-200 font-mono font-bold">{personalBest.wpm} WPM</span>
           <span>·</span>
           <span className="text-emerald-400 font-mono">{personalBest.accuracy}%</span>
         </div>

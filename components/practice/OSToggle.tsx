@@ -18,11 +18,11 @@ export function OSToggle() {
           {os === o && (
             <motion.div
               layoutId="os-pill"
-              className="absolute inset-0 bg-indigo-600 rounded-md -z-10"
-              transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
+              className="absolute inset-0 bg-blue-600 rounded-md -z-10"
+              transition={{ type: 'tween', duration: 0.2, ease: 'easeOut' }}
             />
           )}
-          {o === 'windows' ? '⊞ Windows' : ' Mac'}
+          {o === 'windows' ? 'Windows' : 'Mac'}
         </button>
       ))}
     </div>

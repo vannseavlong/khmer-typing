@@ -84,7 +84,7 @@ function MiniExample({
               ${i < step
                 ? 'border-emerald-600/40 bg-emerald-900/20 opacity-50'
                 : i === step
-                ? 'border-indigo-400/70 bg-indigo-900/40 shadow-sm shadow-indigo-500/20 scale-105'
+                ? 'border-blue-400/70 bg-blue-900/40 shadow-sm shadow-blue-500/20 scale-105'
                 : 'border-slate-700/60 bg-slate-800/40 opacity-40'}
             `}
           >
@@ -112,7 +112,7 @@ function MiniExample({
           className="flex items-center gap-3 bg-slate-800/60 rounded-lg px-3 py-2"
         >
           <span
-            className="text-2xl font-bold text-indigo-300"
+            className="text-2xl font-bold text-blue-300"
             style={{ fontFamily: "'Noto Sans Khmer', sans-serif" }}
           >
             {current?.char === ' ' ? '␣' : current?.char}
@@ -166,7 +166,7 @@ export function TypingGuidelineSidebar() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-indigo-400 border border-slate-700 hover:border-indigo-500/50 px-3 py-1.5 rounded-lg transition-colors"
+        className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-blue-400 border border-slate-700 hover:border-blue-500/50 px-3 py-1.5 rounded-lg transition-colors"
       >
         <span style={{ fontSize: 13 }}>📖</span>
         <span>Typing Rules</span>
@@ -219,7 +219,7 @@ export function TypingGuidelineSidebar() {
                   <div className="space-y-3">
                     {RULES.map((rule, i) => (
                       <div key={i} className="flex gap-2.5">
-                        <span className="w-5 h-5 rounded-full bg-indigo-600/30 border border-indigo-500/40 text-indigo-400 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-5 h-5 rounded-full bg-blue-600/30 border border-blue-500/40 text-blue-400 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                           {i + 1}
                         </span>
                         <div>

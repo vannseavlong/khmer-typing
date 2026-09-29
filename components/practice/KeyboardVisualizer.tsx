@@ -12,16 +12,16 @@ interface Props {
 }
 
 const FINGER_COLORS: Record<FingerName, string> = {
-  'left-pinky':   'from-rose-600   to-rose-500',
-  'left-ring':    'from-orange-600  to-orange-500',
-  'left-middle':  'from-amber-600   to-amber-500',
-  'left-index':   'from-lime-600    to-lime-500',
-  'left-thumb':   'from-teal-600    to-teal-500',
-  'right-thumb':  'from-teal-600    to-teal-500',
-  'right-index':  'from-sky-600     to-sky-500',
-  'right-middle': 'from-violet-600  to-violet-500',
-  'right-ring':   'from-fuchsia-600 to-fuchsia-500',
-  'right-pinky':  'from-pink-600    to-pink-500',
+  'left-pinky':   'bg-rose-500',
+  'left-ring':    'bg-orange-500',
+  'left-middle':  'bg-amber-500',
+  'left-index':   'bg-lime-500',
+  'left-thumb':   'bg-teal-500',
+  'right-thumb':  'bg-teal-500',
+  'right-index':  'bg-sky-500',
+  'right-middle': 'bg-violet-500',
+  'right-ring':   'bg-fuchsia-500',
+  'right-pinky':  'bg-pink-500',
 };
 
 const FINGER_BORDER: Record<FingerName, string> = {
@@ -95,7 +95,7 @@ function KeyCap({
         relative h-11 ${w} rounded-lg border-2 flex flex-col items-center justify-center
         cursor-default select-none overflow-hidden transition-all
         ${isPressed
-          ? `bg-gradient-to-br ${fingerGradient} border-transparent shadow-inner`
+          ? `${fingerGradient} border-transparent shadow-inner`
           : isTarget
           ? `bg-slate-700 ${fingerBorder} ring-2 ring-white/40`
           : `bg-slate-800 ${fingerBorder}`
@@ -144,7 +144,7 @@ export function FingerLegend() {
     <div className="flex flex-wrap justify-center gap-2">
       {fingers.map((f) => (
         <div key={f.name} className="flex items-center gap-1.5">
-          <div className={`w-3 h-3 rounded-sm bg-gradient-to-br ${FINGER_COLORS[f.name]}`} />
+          <div className={`w-3 h-3 rounded-sm ${FINGER_COLORS[f.name]}`} />
           <span className="text-xs text-slate-400">{f.label}</span>
         </div>
       ))}

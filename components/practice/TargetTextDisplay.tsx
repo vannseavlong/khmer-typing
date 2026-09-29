@@ -91,7 +91,7 @@ export function TargetTextDisplay({
       {/* Progress bar */}
       <div className="w-full max-w-2xl h-1.5 bg-slate-700 rounded-full overflow-hidden">
         <motion.div
-          className="h-full bg-gradient-to-r from-violet-500 to-indigo-500 rounded-full"
+          className="h-full bg-blue-500 rounded-full"
           initial={false}
           animate={{ width: `${progress}%` }}
           transition={{ duration: 0.4, ease: 'easeOut' }}
@@ -179,7 +179,7 @@ function SyllableUnit({
       {/* Cursor underline on active syllable */}
       {isCurrent && (
         <motion.span
-          className="absolute bottom-0 left-0 w-full h-0.5 bg-indigo-400 rounded-full"
+          className="absolute bottom-0 left-0 w-full h-0.5 bg-blue-400 rounded-full"
           animate={{ opacity: [1, 0, 1] }}
           transition={{ duration: 0.8, repeat: Infinity }}
         />

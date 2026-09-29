@@ -16,7 +16,7 @@ export function TimerControl() {
             onClick={() => setTimerMode(m)}
             className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
               timerMode === m
-                ? 'bg-sky-600 text-white'
+                ? 'bg-blue-600 text-white'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -34,7 +34,7 @@ export function TimerControl() {
               onClick={() => setCountdownSeconds(s)}
               className={`px-3 py-1 rounded-md text-xs font-mono transition-colors ${
                 countdownSeconds === s
-                  ? 'bg-sky-600 text-white'
+                  ? 'bg-blue-600 text-white'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >

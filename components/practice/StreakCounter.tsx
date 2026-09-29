@@ -40,8 +40,8 @@ export function StreakCounter({ streak, milestoneEvery = 10 }: Props) {
             exit={{ opacity: 0, y: -60 }}
             className="absolute pointer-events-none text-center"
           >
-            <span className="bg-gradient-to-r from-orange-400 to-amber-400 text-transparent bg-clip-text font-black text-xl">
-              🎉 {streak} Streak!
+            <span className="text-orange-400 font-bold text-xl">
+              {streak} streak!
             </span>
           </motion.div>
         )}

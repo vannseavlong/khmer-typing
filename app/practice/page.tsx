@@ -11,6 +11,7 @@ import { useSettingsStore } from '@/store/settingsStore';
 import { getWordBank, shuffleWords } from '@/lib/wordbanks';
 import { windowsKeyMapByCode, windowsKhmerToKey } from '@/lib/keyboards/windows';
 import { macKeyMapByCode, macKhmerToKey } from '@/lib/keyboards/mac';
+import { AppHeader } from '@/components/AppHeader';
 import { TargetTextDisplay } from '@/components/practice/TargetTextDisplay';
 import { InputField } from '@/components/practice/InputField';
 import { StatsBar } from '@/components/practice/StatsBar';
@@ -185,34 +186,24 @@ export default function PracticePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-950">
-      {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-slate-800">
-        <button
-          onClick={() => router.push('/')}
-          className="text-slate-400 hover:text-white text-sm transition-colors"
-        >
-          ← Back
-        </button>
-        <h1
-          className="text-lg font-bold text-slate-200"
-          style={{ fontFamily: "'Noto Sans Khmer', sans-serif" }}
-        >
-          ការវាយអក្សរ
-        </h1>
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => setShowRomanization(!showRomanization)}
-            className={`text-xs px-3 py-1 rounded-md border transition-colors ${
-              showRomanization
-                ? 'border-indigo-500 text-indigo-400 bg-indigo-500/10'
-                : 'border-slate-700 text-slate-500 hover:text-slate-300'
-            }`}
-          >
-            ROM
-          </button>
-          <OSToggle />
-        </div>
-      </header>
+      <AppHeader
+        onBack={() => router.push('/')}
+        right={
+          <>
+            <button
+              onClick={() => setShowRomanization(!showRomanization)}
+              className={`text-xs px-3 py-1 rounded-md border transition-colors ${
+                showRomanization
+                  ? 'border-blue-500 text-blue-400 bg-blue-500/10'
+                  : 'border-slate-700 text-slate-500 hover:text-slate-300'
+              }`}
+            >
+              ROM
+            </button>
+            <OSToggle />
+          </>
+        }
+      />
 
       <main className="flex-1 flex flex-col items-center gap-8 px-4 py-8 max-w-4xl mx-auto w-full">
         {/* Stats */}

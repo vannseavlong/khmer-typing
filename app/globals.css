@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0f172a;
+  --background: #0b1220;
   --foreground: #f1f5f9;
   --card: #1e293b;
   --card-border: #334155;
-  --accent: #6366f1;
-  --accent-glow: rgba(99, 102, 241, 0.15);
+  --accent: #3b82f6;
+  --accent-strong: #2563eb;
+  --accent-glow: rgba(59, 130, 246, 0.14);
 }
 
 * {

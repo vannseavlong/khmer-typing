@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
+import { AppHeader } from '@/components/AppHeader';
 import { ResultsCard } from '@/components/practice/ResultsCard';
 import { useLocalStorage } from '@/lib/hooks/useLocalStorage';
 import { useSettingsStore } from '@/store/settingsStore';
@@ -38,7 +39,7 @@ export default function ResultsPage() {
           particleCount: 120,
           spread: 80,
           origin: { y: 0.5 },
-          colors: ['#6366f1', '#8b5cf6', '#d946ef', '#f59e0b', '#10b981'],
+          colors: ['#3b82f6', '#f59e0b', '#10b981'],
         });
       }, 400);
     }
@@ -50,83 +51,72 @@ export default function ResultsPage() {
   if (!result) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-950 px-4 py-12 gap-8">
-      {/* Results card */}
-      <ResultsCard
-        result={result}
-        personalBest={bests[result.level as 1 | 2 | 3 | 4 | 5]}
-        isNewBest={isNewBest}
-      />
+    <div className="min-h-screen flex flex-col bg-slate-950">
+      <AppHeader onBack={() => router.push('/')} />
 
-      {/* CTA buttons */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-        className="flex flex-wrap justify-center gap-3"
-      >
-        <button
-          onClick={() => router.push('/practice')}
-          className="
-            px-6 py-3 rounded-xl font-bold text-sm
-            bg-gradient-to-r from-indigo-600 to-violet-600
-            hover:from-indigo-500 hover:to-violet-500
-            transition-all hover:scale-105 active:scale-95
-          "
+      <div className="flex-1 flex flex-col items-center justify-center px-4 py-12 gap-8">
+        {/* Results card */}
+        <ResultsCard
+          result={result}
+          personalBest={bests[result.level as 1 | 2 | 3 | 4 | 5]}
+          isNewBest={isNewBest}
+        />
+
+        {/* CTA buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="flex flex-wrap justify-center gap-3"
         >
-          ↻ Try Again
-        </button>
-
-        {nextLevel && nextLevel !== result.level && (
           <button
-            onClick={() => {
-              setLevel(nextLevel);
-              router.push('/practice');
-            }}
-            className="
-              px-6 py-3 rounded-xl font-bold text-sm
-              bg-slate-800 border border-slate-600
-              hover:border-indigo-500 hover:text-indigo-300
-              transition-all hover:scale-105 active:scale-95
-            "
+            onClick={() => router.push('/practice')}
+            className="px-6 py-3 rounded-xl font-semibold text-sm bg-blue-600 hover:bg-blue-500 text-white transition-colors"
           >
-            Next Level →
+            Try Again
           </button>
-        )}
 
-        <button
-          onClick={() => router.push('/')}
-          className="
-            px-6 py-3 rounded-xl font-bold text-sm
-            bg-slate-800 border border-slate-700
-            text-slate-400 hover:text-white hover:border-slate-500
-            transition-all hover:scale-105 active:scale-95
-          "
+          {nextLevel && nextLevel !== result.level && (
+            <button
+              onClick={() => {
+                setLevel(nextLevel);
+                router.push('/practice');
+              }}
+              className="px-6 py-3 rounded-xl font-semibold text-sm bg-slate-900 border border-slate-700 hover:border-blue-500 hover:text-blue-300 transition-colors"
+            >
+              Next Level →
+            </button>
+          )}
+
+          <button
+            onClick={() => router.push('/')}
+            className="px-6 py-3 rounded-xl font-semibold text-sm bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-slate-600 transition-colors"
+          >
+            Change Mode
+          </button>
+        </motion.div>
+
+        {/* Motivation quote */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.6 }}
+          className="text-slate-600 text-sm text-center max-w-sm"
+          style={{ fontFamily: "'Noto Sans Khmer', sans-serif" }}
         >
-          ⚙ Change Mode
-        </button>
-      </motion.div>
-
-      {/* Motivation quote */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
-        className="text-slate-600 text-sm text-center max-w-sm"
-        style={{ fontFamily: "'Noto Sans Khmer', sans-serif" }}
-      >
-        {result.accuracy >= 95
-          ? '🌟 ពូកែណាស់! Excellent accuracy!'
-          : result.wpm >= 20
-          ? '🚀 អស្ចារ្យ! Great speed!'
-          : '💪 Keep practicing — you\'re improving!'}
-      </motion.p>
+          {result.accuracy >= 95
+            ? '🌟 ពូកែណាស់! Excellent accuracy!'
+            : result.wpm >= 20
+            ? '🚀 អស្ចារ្យ! Great speed!'
+            : '💪 Keep practicing — you\'re improving!'}
+        </motion.p>
+      </div>
     </div>
   );
 }
